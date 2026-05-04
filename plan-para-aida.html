@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roadmap → Junior+ Frontend</title>
+<style>
+  :root {
+    --bg: #faf8f3;
+    --bg-2: #f3eee2;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-mute: #7a7a72;
+    --line: #d9d2c0;
+    --accent: #c9532a;
+    --accent-soft: #e8a989;
+    --ok: #4a7c3a;
+    --code-bg: #2b2a26;
+    --code-ink: #e9e4d4;
+    --shadow: 0 1px 0 #d9d2c0, 0 12px 28px -18px rgba(50,40,20,.25);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 24px 80px; }
+
+  /* Header */
+  header.top {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .brand-mark {
+    width: 38px; height: 38px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(6px);
+  }
+  h1 {
+    font-size: 32px;
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  .sub {
+    color: var(--ink-mute);
+    font-size: 14px;
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    margin-top: 4px;
+  }
+
+  /* Lang switcher */
+  .lang {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--bg-2);
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .lang button {
+    background: transparent;
+    border: 0;
+    padding: 8px 16px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font: inherit;
+    text-transform: uppercase;
+  }
+  .lang button.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Intro */
+  .intro {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; } }
+
+  .intro p { margin: 0 0 12px; color: var(--ink-soft); }
+  .intro p:first-child { font-size: 19px; color: var(--ink); }
+
+  .stats {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .stats h3 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+  .stat-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .stat-row:last-child { border-bottom: 0; }
+  .stat-row .v { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; }
+  .progress {
+    height: 6px; background: var(--line); border-radius: 999px; overflow: hidden;
+    margin-top: 14px;
+  }
+  .progress > div {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width .35s ease;
+  }
+  .reset-btn {
+    margin-top: 12px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-mute);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .reset-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Books */
+  .books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 40px;
+    padding: 18px;
+    background: linear-gradient(135deg, #f3eee2, #ebe4cf);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+  }
+  .books-title {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink-mute);
+    font-family: 'JetBrains Mono', monospace;
+    margin: 0 0 4px;
+  }
+  .book {
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .book b { display: block; font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--accent); letter-spacing: 0.5px; }
+
+  /* Phase */
+  .phase {
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .phase-head {
+    display: flex; align-items: center; gap: 18px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    background: linear-gradient(180deg, #fff, #faf8f3);
+  }
+  .phase-head:hover { background: var(--bg-2); }
+  .phase-num {
+    width: 44px; height: 44px;
+    flex-shrink: 0;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 18px;
+    background: var(--bg);
+  }
+  .phase-info { flex: 1; min-width: 0; }
+  .phase-title { margin: 0; font-size: 22px; line-height: 1.2; }
+  .phase-meta { font-size: 13px; color: var(--ink-mute); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+  .phase-progress {
+    width: 70px; flex-shrink: 0;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .phase-progress small { display: block; color: var(--ink-mute); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .toggle {
+    width: 28px; height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--bg-2);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .25s ease;
+    color: var(--ink-soft);
+  }
+  .phase.open .toggle { transform: rotate(180deg); }
+  .phase-body {
+    display: none;
+    padding: 4px 22px 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .phase.open .phase-body { display: block; }
+  .phase-desc { color: var(--ink-soft); margin: 14px 0 18px; font-style: italic; }
+
+  /* Phase color accents */
+  .phase[data-phase="1"] .phase-num { border-color: #2a8a8a; color: #2a8a8a; }
+  .phase[data-phase="2"] .phase-num,
+  .phase[data-phase="3"] .phase-num { border-color: #c9532a; color: #c9532a; }
+  .phase[data-phase="4"] .phase-num { border-color: #6b6b35; color: #6b6b35; }
+  .phase[data-phase="5"] .phase-num,
+  .phase[data-phase="6"] .phase-num { border-color: #4a4ca5; color: #4a4ca5; }
+  .phase[data-phase="7"] .phase-num { border-color: #4a7c3a; color: #4a7c3a; }
+  .phase[data-phase="8"] .phase-num { border-color: #8a4a8a; color: #8a4a8a; }
+  .phase[data-phase="9"] .phase-num,
+  .phase[data-phase="10"] .phase-num { border-color: #1a1a1a; color: #1a1a1a; }
+
+  /* Week */
+  .week {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .week-head {
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer;
+    gap: 12px;
+  }
+  .week-head:hover { background: var(--bg-2); }
+  .week-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .week-title { font-weight: 600; flex: 1; min-width: 0; }
+  .week-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+    flex-shrink: 0;
+  }
+  .week-body {
+    display: none;
+    padding: 6px 16px 16px;
+    border-top: 1px dashed var(--line);
+  }
+  .week.open .week-body { display: block; }
+
+  .day {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .day:last-child { border-bottom: 0; }
+  .day-check {
+    width: 22px; height: 22px;
+    flex-shrink: 0; margin-top: 2px;
+    border: 1.5px solid var(--ink);
+    border-radius: 5px;
+    cursor: pointer;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    color: transparent;
+    transition: all .15s ease;
+  }
+  .day-check:hover { border-color: var(--accent); }
+  .day.done .day-check {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+  .day.done .day-text {
+    color: var(--ink-mute);
+    text-decoration: line-through;
+    text-decoration-color: rgba(122,122,114,.5);
+  }
+  .day-text { flex: 1; min-width: 0; }
+  .day-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 6px;
+  }
+
+  .resources {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #fdf9eb;
+    border: 1px solid #ecdfa5;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .resources b {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #876900;
+    margin-bottom: 6px;
+  }
+  .project-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 14px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .project-tag b { color: var(--accent-soft); margin-right: 6px; }
+
+  /* Footer */
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--ink-mute);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Prompt block */
+  .prompt-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    background: transparent;
+    border: 1px dashed var(--line);
+    color: var(--ink-mute);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .prompt-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    border-style: solid;
+  }
+  .prompt-toggle .arrow {
+    display: inline-block;
+    transition: transform .2s ease;
+    font-size: 9px;
+  }
+  .day.prompt-open .prompt-toggle .arrow { transform: rotate(180deg); }
+
+  .prompt-box {
+    display: none;
+    margin-top: 10px;
+    background: #2b2a26;
+    color: #e9e4d4;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    position: relative;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .day.prompt-open .prompt-box { display: block; }
+  .prompt-box .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    color: #e9e4d4;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all .15s ease;
+  }
+  .prompt-box .copy-btn:hover {
+    background: rgba(255,255,255,.15);
+    border-color: rgba(255,255,255,.3);
+  }
+  .prompt-box .copy-btn.copied {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+  .prompt-text {
+    margin-right: 90px; /* leave room for the copy btn */
+  }
+  @media (max-width: 540px) {
+    .prompt-box .copy-btn {
+      position: static;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .prompt-text { margin-right: 0; }
+  }
+
+  /* Personal greeting */
+  .hello-aida {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+
+  /* Print */
+  @media print {
+    .lang, .toggle, .reset-btn, .prompt-toggle, .prompt-box { display: none; }
+    .phase, .week { break-inside: avoid; }
+    .phase-body, .week-body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <div>
+        <span class="hello-aida" data-i18n="helloChip">Привіт, Aida 🧡</span>
+        <h1 data-i18n="appTitle">План для Aida → Junior+ Frontend</h1>
+        <div class="sub" data-i18n="appSub">~32 тижні · 2–3 год/день · React + Node · з Claude</div>
+      </div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="btn-uk" class="active" onclick="setLang('uk')">UA</button>
+      <button id="btn-es" onclick="setLang('es')">ES</button>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div>
+      <p data-i18n="introLead">Aida, цей план зроблено саме для тебе. «З нуля до впевненого Junior+» з фокусом на глибокому JavaScript за серією книг <i>You Don't Know JS</i>, які вже є у твоїй бібліотеці. React-стек із дотиком до Node.js/Express. 5 робочих днів + 1 день рев'ю/проєкт + 1 день відпочинку — без вигорання.</p>
+      <p data-i18n="introBody">Кожен день має конкретну задачу й готовий <b>промт для Claude</b> — клікни «💬 Промт для Claude» біля задачі, скопіюй і встав у новий чат. Я (Claude) пояснюю тему, даю вправи й перевіряю твій код. Прогрес зберігається в браузері (localStorage).</p>
+      <p data-i18n="introTip"><b>Правило:</b> ніякого «пасивного читання». Кожна тема = код у редакторі. Якщо не написала сама — не вивчила.</p>
+    </div>
+    <aside class="stats">
+      <h3 data-i18n="statsTitle">Прогрес</h3>
+      <div class="stat-row"><span data-i18n="statsDone">Виконано днів</span><span class="v"><span id="doneCount">0</span> / <span id="totalCount">0</span></span></div>
+      <div class="stat-row"><span data-i18n="statsWeek">Поточний тиждень</span><span class="v" id="currentWeek">—</span></div>
+      <div class="stat-row"><span data-i18n="statsPhase">Поточна фаза</span><span class="v" id="currentPhase">—</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <button class="reset-btn" onclick="resetProgress()" data-i18n="reset">Скинути прогрес</button>
+    </aside>
+  </section>
+
+  <section class="books">
+    <h3 class="books-title" data-i18n="booksTitle">📚 Твоя бібліотека YDKJS</h3>
+    <div class="book"><b>BOOK 1</b><span data-i18n="book1">Up & Going — старт</span></div>
+    <div class="book"><b>BOOK 2</b><span data-i18n="book2">Scope & Closures</span></div>
+    <div class="book"><b>BOOK 3</b><span data-i18n="book3">this & Object Prototypes</span></div>
+    <div class="book"><b>BOOK 4</b><span data-i18n="book4">Types & Grammar</span></div>
+    <div class="book"><b>BOOK 5</b><span data-i18n="book5">Async & Performance</span></div>
+    <div class="book"><b>BOOK 6</b><span data-i18n="book6">ES6 & Beyond</span></div>
+  </section>
+
+  <main id="phases"></main>
+
+  <footer>
+    <p data-i18n="footer">Зроблено для тебе · збережи цей файл · повертайся щодня</p>
+  </footer>
+
+</div>
+
+<script>
+/* ===========================================================
+   I18N STRINGS
+   =========================================================== */
+const I18N = {
+  uk: {
+    appTitle: "План для Aida → Junior+ Frontend",
+    appSub: "~32 тижні · 2–3 год/день · React + Node · з Claude",
+    helloChip: "Привіт, Aida 🧡",
+    introLead: "Aida, цей план зроблено саме для тебе. «З нуля до впевненого Junior+» з фокусом на глибокому JavaScript за серією книг <i>You Don't Know JS</i>, які вже є у твоїй бібліотеці. React-стек із дотиком до Node.js/Express. 5 робочих днів + 1 день рев'ю/проєкт + 1 день відпочинку — без вигорання.",
+    introBody: "Кожен день має конкретну задачу й готовий <b>промт для Claude</b> — клікни «💬 Промт для Claude» біля задачі, скопіюй і встав у новий чат. Я (Claude) пояснюю тему, даю вправи й перевіряю твій код. Прогрес зберігається в браузері (localStorage).",
+    introTip: "<b>Правило:</b> ніякого «пасивного читання». Кожна тема = код у редакторі. Якщо не написала сама — не вивчила.",
+    statsTitle: "Прогрес Aida",
+    statsDone: "Виконано днів",
+    statsWeek: "Поточний тиждень",
+    statsPhase: "Поточна фаза",
+    reset: "Скинути прогрес",
+    booksTitle: "📚 Бібліотека YDKJS — твоя зброя",
+    book1: "Up & Going — старт",
+    book2: "Scope & Closures",
+    book3: "this & Object Prototypes",
+    book4: "Types & Grammar",
+    book5: "Async & Performance",
+    book6: "ES6 & Beyond",
+    footer: "Зроблено для Aida 🧡 · збережи цей файл · повертайся щодня",
+    phaseLabel: "Фаза",
+    weekLabel: "Тиждень",
+    dayLabel: "День",
+    weeksWord: "тижні",
+    daysWord: "днів",
+    resourcesLabel: "Ресурси",
+    projectLabel: "ПРОЄКТ",
+    promptToggle: "💬 Промт для Claude",
+    promptCopy: "Копіювати",
+    promptCopied: "✓ Скопійовано",
+    promptStudy: "Привіт, Claude! Я Aida, вивчаю фронтенд за персональним планом. Сьогодні моя задача:\n\n«{TASK}»\n\nДопоможи мені опрацювати цю тему:\n1) Поясни ключові концепції простими словами з кодовими прикладами.\n2) Дай 3 практичні вправи зі зростанням складності — від простої до каверзної.\n3) Я надсилатиму свій код — перевір, вкажи на помилки, запропонуй кращі підходи.\n4) Попередь про типові пастки і антипатерни в цій темі.\n5) Наприкінці — 3 запитання як на співбесіді з відповідями.\n\nВідповідай українською. Не давай готових відповідей до вправ одразу — спочатку дай мені спробувати самій.",
+    promptBook: "Привіт, Claude! Я Aida, читаю серію You Don't Know JS Кайла Сімпсона. Зараз працюю над:\n\n«{TASK}»\n\nДопоможи мені засвоїти цю главу глибоко:\n1) Витягни ключові ідеї без води — що автор реально хоче донести.\n2) Дай 3 каверзних приклади коду з поясненням, що відбувається «під капотом».\n3) Як цю тему запитують на співбесідах? Дай 3 типові питання з зразковими відповідями.\n4) Які поширені помилки і непорозуміння саме в цій темі?\n5) Чекай мої уточнюючі запитання — я ставитиму, поки не зрозумію все.\n\nВідповідай українською. Спирайся саме на матеріал YDKJS, не на загальні джерела.",
+    promptProject: "Привіт, Claude! Я Aida, працюю над навчальним проєктом. Сьогоднішній етап:\n\n«{TASK}»\n\nБудь моїм mentor'ом і code-reviewer'ом:\n1) Спочатку допоможи спланувати — які компоненти/модулі/ендпоінти потрібні, як організувати стан і дані.\n2) Уточни вимоги, які я могла пропустити (edge cases, помилки, мобільна версія, доступність).\n3) Попередь про підводні камені цього типу задач.\n4) Коли почну писати код — чекай мої сніпети для рев'ю. Вказуй на проблеми, рефакторинг, кращі патерни.\n5) Наприкінці перевір, чи готовий результат до додавання в портфоліо: README, деплой, тести.\n\nВідповідай українською. Не пиши код за мене — направляй.",
+    htmlLang: "uk"
+  },
+  es: {
+    appTitle: "Plan para Aida → Junior+ Frontend",
+    appSub: "~32 semanas · 2–3 h/día · React + Node · con Claude",
+    helloChip: "¡Hola, Aida 🧡!",
+    introLead: "Aida, este plan está hecho para ti. «De cero a Junior+ sólido» con foco en JavaScript profundo según la serie <i>You Don't Know JS</i>, que ya tienes en tu biblioteca. Stack React con un toque de Node.js/Express. 5 días de estudio + 1 día de repaso/proyecto + 1 día de descanso — sin quemarte.",
+    introBody: "Cada día tiene una tarea concreta y un <b>prompt para Claude</b> listo — haz clic en «💬 Prompt para Claude» junto a la tarea, cópialo y pégalo en un chat nuevo. Yo (Claude) te explico el tema, te doy ejercicios y reviso tu código. El progreso se guarda en el navegador (localStorage).",
+    introTip: "<b>Regla:</b> nada de «lectura pasiva». Cada tema = código en el editor. Si no lo escribiste tú, no lo aprendiste.",
+    statsTitle: "Progreso de Aida",
+    statsDone: "Días completados",
+    statsWeek: "Semana actual",
+    statsPhase: "Fase actual",
+    reset: "Reiniciar progreso",
+    booksTitle: "📚 Biblioteca YDKJS — tu arma",
+    book1: "Up & Going — inicio",
+    book2: "Scope & Closures",
+    book3: "this & Object Prototypes",
+    book4: "Types & Grammar",
+    book5: "Async & Performance",
+    book6: "ES6 & Beyond",
+    footer: "Hecho para Aida 🧡 · guarda este archivo · vuelve cada día",
+    phaseLabel: "Fase",
+    weekLabel: "Semana",
+    dayLabel: "Día",
+    weeksWord: "semanas",
+    daysWord: "días",
+    resourcesLabel: "Recursos",
+    projectLabel: "PROYECTO",
+    promptToggle: "💬 Prompt para Claude",
+    promptCopy: "Copiar",
+    promptCopied: "✓ Copiado",
+    promptStudy: "¡Hola, Claude! Soy Aida y estudio frontend según un plan personal. Mi tarea de hoy:\n\n«{TASK}»\n\nAyúdame a trabajar este tema:\n1) Explica los conceptos clave con palabras simples y ejemplos de código.\n2) Dame 3 ejercicios prácticos con dificultad creciente — del simple al capcioso.\n3) Te enviaré mi código — revísalo, señala errores, sugiere mejores enfoques.\n4) Avísame de trampas típicas y antipatrones en este tema.\n5) Al final — 3 preguntas tipo entrevista con sus respuestas.\n\nResponde en español. No me des las soluciones de los ejercicios al instante — déjame intentarlo primero.",
+    promptBook: "¡Hola, Claude! Soy Aida y estoy leyendo la serie You Don't Know JS de Kyle Simpson. Ahora trabajo:\n\n«{TASK}»\n\nAyúdame a asimilar este capítulo a fondo:\n1) Extrae las ideas clave sin paja — qué quiere transmitir el autor de verdad.\n2) Dame 3 ejemplos de código capciosos con explicación de qué pasa «bajo el capó».\n3) ¿Cómo preguntan este tema en entrevistas? Dame 3 preguntas típicas con respuestas modelo.\n4) ¿Qué errores y malentendidos comunes hay en este tema concreto?\n5) Espera mis preguntas aclaratorias — preguntaré hasta entenderlo todo.\n\nResponde en español. Apóyate en el material de YDKJS, no en fuentes generales.",
+    promptProject: "¡Hola, Claude! Soy Aida y trabajo en un proyecto de aprendizaje. La etapa de hoy:\n\n«{TASK}»\n\nSé mi mentor y code-reviewer:\n1) Primero ayúdame a planear — qué componentes/módulos/endpoints hace falta, cómo organizar estado y datos.\n2) Aclara requisitos que pueda haber pasado (edge cases, errores, móvil, accesibilidad).\n3) Avísame de los obstáculos típicos en este tipo de tareas.\n4) Cuando empiece a programar — espera mis snippets para review. Señala problemas, refactor, mejores patrones.\n5) Al final revisa si el resultado está listo para portfolio: README, despliegue, tests.\n\nResponde en español. No me escribas el código tú — guíame.",
+    htmlLang: "es"
+  }
+};
+
+/* ===========================================================
+   PLAN DATA — 10 фаз / 32 тижні
+   Кожен тиждень: 6 робочих днів. Неділя — відпочинок.
+   =========================================================== */
+const PLAN = [
+  /* ============ ФАЗА 1: HTML / CSS ============ */
+  {
+    id: 1,
+    titleUk: "HTML & CSS — основа",
+    titleEs: "HTML & CSS — la base",
+    descUk: "Без міцного HTML/CSS будь-який React буде «латками». Розберемо семантику, доступність, Flexbox, Grid і адаптив.",
+    descEs: "Sin un HTML/CSS sólido, cualquier React serán solo «parches». Veremos semántica, accesibilidad, Flexbox, Grid y diseño responsivo.",
+    weeks: [
+      {
+        n: 1,
+        titleUk: "Семантичний HTML і доступність",
+        titleEs: "HTML semántico y accesibilidad",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Структура документа: doctype, head, meta, viewport. Створи 5 простих HTML-сторінок із різною структурою.", es:"Estructura del documento: doctype, head, meta, viewport. Crea 5 páginas HTML simples con estructura distinta." },
+          { lUk:"Вт", lEs:"Mar", uk:"Семантичні теги: header, nav, main, section, article, aside, footer. Зверстай макет блогу без div'ів.", es:"Etiquetas semánticas: header, nav, main, section, article, aside, footer. Maqueta un blog sin usar divs." },
+          { lUk:"Ср", lEs:"Mié", uk:"Форми: input-типи, label, fieldset, validation. Зроби форму реєстрації з 8 полями.", es:"Formularios: tipos de input, label, fieldset, validación. Crea un formulario de registro con 8 campos." },
+          { lUk:"Чт", lEs:"Jue", uk:"Доступність (a11y): alt, aria-label, focus, контраст, role. Перевір свої сторінки в Lighthouse.", es:"Accesibilidad (a11y): alt, aria-label, focus, contraste, role. Audita tus páginas con Lighthouse." },
+          { lUk:"Пт", lEs:"Vie", uk:"Зображення, picture, srcset, lazy loading. Відео й аудіо. Зроби галерею фото.", es:"Imágenes, picture, srcset, lazy loading. Vídeo y audio. Haz una galería de fotos." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Рев'ю тижня: перепиши блог-макет із виправленням знайдених помилок. Закомить у Git.", es:"Repaso semanal: reescribe el blog corrigiendo los errores detectados. Haz commit en Git." }
+        ],
+        resourcesUk: "MDN HTML, web.dev/learn/html, html5doctor.com",
+        resourcesEs: "MDN HTML, web.dev/learn/html, html5doctor.com"
+      },
+      {
+        n: 2,
+        titleUk: "CSS: модель, селектори, Flexbox",
+        titleEs: "CSS: modelo, selectores, Flexbox",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Селектори, специфічність, каскад. Box model, margin/padding/border. Розпиши приклади на Codepen.", es:"Selectores, especificidad, cascada. Box model: margin/padding/border. Practica ejemplos en Codepen." },
+          { lUk:"Вт", lEs:"Mar", uk:"Display: block/inline/inline-block. Position: static/relative/absolute/fixed/sticky. Тренуйся на 10 кейсах.", es:"Display: block/inline/inline-block. Position: static/relative/absolute/fixed/sticky. Practica con 10 casos." },
+          { lUk:"Ср", lEs:"Mié", uk:"Flexbox A→Z: flex-direction, justify-content, align-items, gap. Пройди Flexbox Froggy.", es:"Flexbox A→Z: flex-direction, justify-content, align-items, gap. Termina Flexbox Froggy." },
+          { lUk:"Чт", lEs:"Jue", uk:"Зверстай навбар, картки товарів, footer на flexbox. 3 різні макети.", es:"Maqueta una navbar, tarjetas de producto y footer con flexbox. 3 layouts distintos." },
+          { lUk:"Пт", lEs:"Vie", uk:"Типографіка, font-family, line-height, em/rem, web fonts. Зроби сторінку статті.", es:"Tipografía, font-family, line-height, em/rem, web fonts. Crea una página de artículo." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Міні-проєкт: лендинг кав'ярні (1 секція hero + 3 секції контенту, без JS).", es:"Mini-proyecto: landing de una cafetería (1 sección hero + 3 secciones de contenido, sin JS)." }
+        ],
+        resourcesUk: "css-tricks.com, flexboxfroggy.com, web.dev/learn/css",
+        resourcesEs: "css-tricks.com, flexboxfroggy.com, web.dev/learn/css"
+      },
+      {
+        n: 3,
+        titleUk: "Grid, адаптив, CSS-змінні",
+        titleEs: "Grid, responsive, variables CSS",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"CSS Grid: grid-template, areas, auto-fill/fit. Пройди Grid Garden.", es:"CSS Grid: grid-template, areas, auto-fill/fit. Termina Grid Garden." },
+          { lUk:"Вт", lEs:"Mar", uk:"Mobile-first: media queries, container queries, перевизначення. Зверстай адаптивну галерею.", es:"Mobile-first: media queries, container queries, sobrescritura. Maqueta una galería responsive." },
+          { lUk:"Ср", lEs:"Mié", uk:"CSS-змінні (custom properties), темізація світла/темна, transition. Переключатель тем.", es:"Variables CSS (custom properties), tema claro/oscuro, transition. Crea un toggle de tema." },
+          { lUk:"Чт", lEs:"Jue", uk:"Анімації: keyframes, transform, will-change. Зроби 5 мікроанімацій (hover, loader, fade-in).", es:"Animaciones: keyframes, transform, will-change. Crea 5 microanimaciones (hover, loader, fade-in)." },
+          { lUk:"Пт", lEs:"Vie", uk:"Архітектура CSS: BEM, утиліти, наслідки каскаду. Перепиши кав'ярню з BEM.", es:"Arquitectura CSS: BEM, utilidades, consecuencias del cascade. Reescribe la cafetería con BEM." },
+          { lUk:"Сб", lEs:"Sáb", uk:"ПРОЄКТ #1: повноцінний адаптивний лендинг (фрі-тематика). Деплой на GitHub Pages.", es:"PROYECTO #1: landing responsive completa (tema libre). Despliegue en GitHub Pages." }
+        ],
+        resourcesUk: "cssgridgarden.com, gridbyexample.com, kevinpowell.co (YouTube)",
+        resourcesEs: "cssgridgarden.com, gridbyexample.com, kevinpowell.co (YouTube)",
+        projectUk: "Адаптивний лендинг із темною темою → GitHub Pages",
+        projectEs: "Landing responsive con modo oscuro → GitHub Pages"
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 2: JS Foundations ============ */
+  {
+    id: 2,
+    titleUk: "JavaScript — фундамент (за YDKJS)",
+    titleEs: "JavaScript — fundamentos (según YDKJS)",
+    descUk: "Тут робиться різниця між «копіпаст-розробником» і реальним інженером. Глибоко по книгах Кайла Сімпсона.",
+    descEs: "Aquí se separa al «copia-y-pega» del verdadero ingeniero. A fondo con los libros de Kyle Simpson.",
+    weeks: [
+      {
+        n: 4,
+        titleUk: "Старт із Up & Going",
+        titleEs: "Empezar con Up & Going",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"📖 Up & Going, Ch.1: значення, типи, оператори, умовні. Виконай усі приклади у консолі.", es:"📖 Up & Going, Cap.1: valores, tipos, operadores, condicionales. Reproduce todos los ejemplos en la consola." },
+          { lUk:"Вт", lEs:"Mar", uk:"📖 Up & Going, Ch.1: цикли, функції, область видимості. Напиши 10 функцій-помічників (sum, max, filter…).", es:"📖 Up & Going, Cap.1: bucles, funciones, scope. Escribe 10 funciones helper (sum, max, filter…)." },
+          { lUk:"Ср", lEs:"Mié", uk:"📖 Up & Going, Ch.2: значення/посилання, об'єкти, масиви. 15 вправ із масивами.", es:"📖 Up & Going, Cap.2: valor/referencia, objetos, arrays. 15 ejercicios con arrays." },
+          { lUk:"Чт", lEs:"Jue", uk:"Console + DevTools: debugger, Sources, breakpoints. Знайди й полагодь 5 багів у наданому коді.", es:"Console + DevTools: debugger, Sources, breakpoints. Encuentra y arregla 5 bugs en código dado." },
+          { lUk:"Пт", lEs:"Vie", uk:"DOM-основи: querySelector, classList, addEventListener. Зроби лічильник + перемикач теми на vanilla JS.", es:"DOM básico: querySelector, classList, addEventListener. Contador + toggle de tema en vanilla JS." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Рев'ю: перепиши лендинг із Фази 1, додай інтерактиву (бургер-меню, плавний скрол).", es:"Repaso: reescribe la landing de la Fase 1, añade interactividad (menú hamburguesa, scroll suave)." }
+        ],
+        resourcesUk: "📖 YDKJS: Up & Going · MDN JS Guide · javascript.info",
+        resourcesEs: "📖 YDKJS: Up & Going · MDN JS Guide · javascript.info"
+      },
+      {
+        n: 5,
+        titleUk: "Scope & Closures, частина 1",
+        titleEs: "Scope & Closures, parte 1",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"📖 Scope & Closures Ch.1–2: компіляція, лексична область, RHS/LHS. Розбери приклади на папері.", es:"📖 Scope & Closures Cap.1–2: compilación, scope léxico, RHS/LHS. Resuelve los ejemplos en papel." },
+          { lUk:"Вт", lEs:"Mar", uk:"📖 Ch.3: function vs block scope, var/let/const, IIFE. Напиши 5 IIFE під різні задачі.", es:"📖 Cap.3: function vs block scope, var/let/const, IIFE. Escribe 5 IIFE para distintos casos." },
+          { lUk:"Ср", lEs:"Mié", uk:"📖 Ch.4: hoisting. Передбач результат 15 каверзних сніпетів — потім перевір у консолі.", es:"📖 Cap.4: hoisting. Predice el resultado de 15 snippets capciosos — luego verifica en consola." },
+          { lUk:"Чт", lEs:"Jue", uk:"📖 Ch.5: замикання — ядро JS. Розбери 8 класичних прикладів (loop+setTimeout, лічильник, мемоізація).", es:"📖 Cap.5: closures — el núcleo de JS. Analiza 8 ejemplos clásicos (loop+setTimeout, contador, memoización)." },
+          { lUk:"Пт", lEs:"Vie", uk:"Практика: реалізуй once(), curry(), debounce() через замикання. Без бібліотек.", es:"Práctica: implementa once(), curry(), debounce() con closures. Sin librerías." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Питання-співбесіди по замиканнях: знайди 20 на GitHub, розв'яжи й поясни вголос.", es:"Preguntas de entrevista sobre closures: busca 20 en GitHub, resuélvelas y explícalas en voz alta." }
+        ],
+        resourcesUk: "📖 YDKJS: Scope & Closures · javascript.info/closure",
+        resourcesEs: "📖 YDKJS: Scope & Closures · javascript.info/closure"
+      },
+      {
+        n: 6,
+        titleUk: "Scope & Closures, частина 2 + модулі",
+        titleEs: "Scope & Closures, parte 2 + módulos",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"📖 Ch.5 (продовження): module pattern. Напиши власний «модуль» лічильника без import/export.", es:"📖 Cap.5 (cont.): module pattern. Escribe tu propio «módulo» contador sin import/export." },
+          { lUk:"Вт", lEs:"Mar", uk:"📖 Appendix A–B: динамічна область, поліфіли let/block. Прочитай і занотуй ключові ідеї.", es:"📖 Apéndices A–B: scope dinámico, polyfill de let/block. Lee y resume las ideas clave." },
+          { lUk:"Ср", lEs:"Mié", uk:"DOM-практика: делегування подій, event bubbling/capturing. Зроби список TODO без фреймворку.", es:"Práctica DOM: delegación de eventos, bubbling/capturing. Crea una lista TODO sin framework." },
+          { lUk:"Чт", lEs:"Jue", uk:"localStorage + JSON. Збережи стан TODO між перезавантаженнями.", es:"localStorage + JSON. Persiste el estado del TODO entre recargas." },
+          { lUk:"Пт", lEs:"Vie", uk:"Робота з датами/часом, форматування, Intl. Додай дедлайни до TODO.", es:"Manejo de fechas/horas, formato, Intl. Añade fechas límite al TODO." },
+          { lUk:"Сб", lEs:"Sáb", uk:"ПРОЄКТ #2: TODO з фільтрами, темою, збереженням. Деплой.", es:"PROYECTO #2: TODO con filtros, tema y persistencia. Despliegue." }
+        ],
+        resourcesUk: "📖 YDKJS: Scope & Closures · javascript.info",
+        resourcesEs: "📖 YDKJS: Scope & Closures · javascript.info",
+        projectUk: "Vanilla TODO з localStorage",
+        projectEs: "TODO en vanilla con localStorage"
+      },
+      {
+        n: 7,
+        titleUk: "this & Object Prototypes",
+        titleEs: "this & Object Prototypes",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"📖 this & Object Prototypes Ch.1–2: 4 правила прив'язки this. 12 прикладів-тестів.", es:"📖 this & Object Prototypes Cap.1–2: 4 reglas de binding de this. 12 ejemplos-test." },
+          { lUk:"Вт", lEs:"Mar", uk:"📖 Ch.3: об'єкти, дескриптори, [[Get]]/[[Put]]. Грай із Object.defineProperty.", es:"📖 Cap.3: objetos, descriptores, [[Get]]/[[Put]]. Practica con Object.defineProperty." },
+          { lUk:"Ср", lEs:"Mié", uk:"📖 Ch.4–5: «класи» в JS, прототипне делегування. Намалюй prototype chain від руки.", es:"📖 Cap.4–5: «clases» en JS, delegación prototípica. Dibuja la prototype chain a mano." },
+          { lUk:"Чт", lEs:"Jue", uk:"📖 Ch.6: OLOO vs class. Зроби одну й ту ж модель (User+Admin) у двох стилях.", es:"📖 Cap.6: OLOO vs class. Implementa el mismo modelo (User+Admin) en ambos estilos." },
+          { lUk:"Пт", lEs:"Vie", uk:"call/apply/bind: реалізуй власні myCall, myApply, myBind. Зрозумій, як працюють зсередини.", es:"call/apply/bind: implementa tu propio myCall, myApply, myBind. Entiende cómo funcionan por dentro." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Інтерв'ю-вправи на this/прототипи. 15 задач із відомих репозиторіїв.", es:"Ejercicios de entrevista sobre this/prototipos. 15 retos de repos conocidos." }
+        ],
+        resourcesUk: "📖 YDKJS: this & Object Prototypes",
+        resourcesEs: "📖 YDKJS: this & Object Prototypes"
+      },
+      {
+        n: 8,
+        titleUk: "Types & Grammar",
+        titleEs: "Types & Grammar",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"📖 Types & Grammar Ch.1–2: типи, значення, спецкейси (NaN, -0, undef vs null).", es:"📖 Types & Grammar Cap.1–2: tipos, valores, casos especiales (NaN, -0, undef vs null)." },
+          { lUk:"Вт", lEs:"Mar", uk:"📖 Ch.3: нативи (String, Number, Boolean), boxing/unboxing.", es:"📖 Cap.3: nativos (String, Number, Boolean), boxing/unboxing." },
+          { lUk:"Ср", lEs:"Mié", uk:"📖 Ch.4: коерсія (saint топік для співбесід). Розв'яжи 30 каверзних виразів.", es:"📖 Cap.4: coerción (tema clásico de entrevistas). Resuelve 30 expresiones capciosas." },
+          { lUk:"Чт", lEs:"Jue", uk:"📖 Ch.5: граматика — statements vs expressions, ASI, точки з комою. Стилі.", es:"📖 Cap.5: gramática — statements vs expressions, ASI, punto y coma. Estilos." },
+          { lUk:"Пт", lEs:"Vie", uk:"Глибоке == vs ===, оператори. Напиши власний deepEqual().", es:"== vs === a fondo, operadores. Escribe tu propio deepEqual()." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Тест по 4 книгах — 50 запитань (зроби собі сам або візьми з готового quiz-репо).", es:"Test sobre 4 libros — 50 preguntas (créalo tú o usa un quiz repo existente)." }
+        ],
+        resourcesUk: "📖 YDKJS: Types & Grammar",
+        resourcesEs: "📖 YDKJS: Types & Grammar"
+      },
+      {
+        n: 9,
+        titleUk: "DOM, події, Web APIs",
+        titleEs: "DOM, eventos, Web APIs",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"DOM глибше: створення/видалення вузлів, фрагменти, MutationObserver.", es:"DOM más a fondo: crear/eliminar nodos, fragments, MutationObserver." },
+          { lUk:"Вт", lEs:"Mar", uk:"Події: composedPath, custom events, AbortController для cleanup.", es:"Eventos: composedPath, custom events, AbortController para cleanup." },
+          { lUk:"Ср", lEs:"Mié", uk:"Forms API: FormData, валідація на JS, Constraint Validation API.", es:"Forms API: FormData, validación en JS, Constraint Validation API." },
+          { lUk:"Чт", lEs:"Jue", uk:"IntersectionObserver, ResizeObserver, requestAnimationFrame. Lazy-галерея на vanilla.", es:"IntersectionObserver, ResizeObserver, requestAnimationFrame. Galería lazy en vanilla." },
+          { lUk:"Пт", lEs:"Vie", uk:"Drag & Drop API. Зроби канбан-дошку без бібліотек.", es:"Drag & Drop API. Crea un kanban sin librerías." },
+          { lUk:"Сб", lEs:"Sáb", uk:"ПРОЄКТ #3: Vanilla канбан із збереженням. Деплой.", es:"PROYECTO #3: kanban en vanilla con persistencia. Despliegue." }
+        ],
+        resourcesUk: "MDN Web APIs · javascript.info/event-details",
+        resourcesEs: "MDN Web APIs · javascript.info/event-details",
+        projectUk: "Vanilla Kanban (drag&drop, localStorage)",
+        projectEs: "Kanban vanilla (drag&drop, localStorage)"
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 3: Modern JS / Async ============ */
+  {
+    id: 3,
+    titleUk: "Сучасний JS: ES6+ та асинхронність",
+    titleEs: "JS moderno: ES6+ y asincronía",
+    descUk: "Без впевненої роботи з Promise/async-await — у фронтенді робити нічого. Тут оживає React.",
+    descEs: "Sin manejar bien Promises/async-await no hay frontend. Aquí cobra vida React.",
+    weeks: [
+      {
+        n: 10,
+        titleUk: "ES6 & Beyond — синтаксис",
+        titleEs: "ES6 & Beyond — sintaxis",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"📖 ES6 & Beyond Ch.1–2: let/const/блоки, arrow functions, default params, rest/spread.", es:"📖 ES6 & Beyond Cap.1–2: let/const/bloques, arrow functions, parámetros por defecto, rest/spread." },
+          { lUk:"Вт", lEs:"Mar", uk:"📖 Ch.2: деструктуризація (масиви/об'єкти, вкладені, перейменування). 25 вправ.", es:"📖 Cap.2: destructuring (arrays/objetos, anidado, renombrado). 25 ejercicios." },
+          { lUk:"Ср", lEs:"Mié", uk:"📖 Ch.3: template literals, tagged templates, символи, ітератори for…of.", es:"📖 Cap.3: template literals, tagged templates, símbolos, iteradores for…of." },
+          { lUk:"Чт", lEs:"Jue", uk:"📖 Ch.3: класи ES6 (синтаксичний цукор над прототипами). Перепиши попередню User-модель.", es:"📖 Cap.3: clases ES6 (azúcar sobre prototipos). Reescribe el modelo User anterior." },
+          { lUk:"Пт", lEs:"Vie", uk:"📖 Ch.3: модулі ES (import/export, default, namespace). Розіб'єш TODO на модулі.", es:"📖 Cap.3: módulos ES (import/export, default, namespace). Refactoriza el TODO en módulos." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Map, Set, WeakMap, WeakSet — коли і навіщо. 10 практичних кейсів.", es:"Map, Set, WeakMap, WeakSet — cuándo y para qué. 10 casos prácticos." }
+        ],
+        resourcesUk: "📖 YDKJS: ES6 & Beyond",
+        resourcesEs: "📖 YDKJS: ES6 & Beyond"
+      },
+      {
+        n: 11,
+        titleUk: "Async & Performance",
+        titleEs: "Async & Performance",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"📖 Async & Performance Ch.1–2: event loop, callback hell. Намалюй event loop.", es:"📖 Async & Performance Cap.1–2: event loop, callback hell. Dibuja el event loop." },
+          { lUk:"Вт", lEs:"Mar", uk:"📖 Ch.3: Promises глибоко. Реалізуй простий Promise самостійно (then/catch/state).", es:"📖 Cap.3: Promises a fondo. Implementa una Promise simple a mano (then/catch/state)." },
+          { lUk:"Ср", lEs:"Mié", uk:"Promise.all, allSettled, race, any. 5 практичних задач (паралельний fetch, гонка таймаутів).", es:"Promise.all, allSettled, race, any. 5 ejercicios prácticos (fetch paralelo, race con timeout)." },
+          { lUk:"Чт", lEs:"Jue", uk:"📖 Ch.4: генератори, async iteration. Зроби генератор для пагінації API.", es:"📖 Cap.4: generadores, async iteration. Crea un generador para paginar una API." },
+          { lUk:"Пт", lEs:"Vie", uk:"async/await: try/catch, паралельний await, типові помилки. Перепиши Promise-код у await.", es:"async/await: try/catch, await paralelo, errores típicos. Reescribe código Promise en await." },
+          { lUk:"Сб", lEs:"Sáb", uk:"📖 Ch.5–6: web workers, перформанс-метрики (TTI, LCP, CLS). Прочитай і занотуй.", es:"📖 Cap.5–6: web workers, métricas de rendimiento (TTI, LCP, CLS). Lee y resume." }
+        ],
+        resourcesUk: "📖 YDKJS: Async & Performance · web.dev/learn/performance",
+        resourcesEs: "📖 YDKJS: Async & Performance · web.dev/learn/performance"
+      },
+      {
+        n: 12,
+        titleUk: "Fetch, помилки, реальні API",
+        titleEs: "Fetch, errores, APIs reales",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Fetch API: GET/POST, заголовки, JSON/FormData, AbortController.", es:"Fetch API: GET/POST, headers, JSON/FormData, AbortController." },
+          { lUk:"Вт", lEs:"Mar", uk:"Робота з помилками: статуси, retry, експоненційний backoff. Хелпер apiClient.", es:"Manejo de errores: estatus, retry, backoff exponencial. Helper apiClient." },
+          { lUk:"Ср", lEs:"Mié", uk:"Open APIs: Pokemon, OpenWeather, JSONPlaceholder. Зроби 3 маленькі застосунки.", es:"APIs abiertas: Pokemon, OpenWeather, JSONPlaceholder. Crea 3 mini apps." },
+          { lUk:"Чт", lEs:"Jue", uk:"Авторизація через токен (не пиши back-end ще): JWT в заголовках, refresh-логіка теорія.", es:"Autorización con token (sin back-end aún): JWT en headers, lógica de refresh teórica." },
+          { lUk:"Пт", lEs:"Vie", uk:"Pagination, infinite scroll, debounce пошуку. Втілюй на одному з API вище.", es:"Pagination, infinite scroll, debounce de búsqueda. Aplícalo a una de las APIs anteriores." },
+          { lUk:"Сб", lEs:"Sáb", uk:"ПРОЄКТ #4: погодний застосунок із пошуком, історією, темою (vanilla JS).", es:"PROYECTO #4: app del clima con búsqueda, historial y tema (vanilla JS)." }
+        ],
+        resourcesUk: "MDN Fetch · public-apis.io",
+        resourcesEs: "MDN Fetch · public-apis.io",
+        projectUk: "Vanilla Weather App із Fetch, debounce, історією",
+        projectEs: "Weather App vanilla con Fetch, debounce, historial"
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 4: Tooling ============ */
+  {
+    id: 4,
+    titleUk: "Інструментарій розробника",
+    titleEs: "Herramientas del desarrollador",
+    descUk: "Без Git, npm і збірника ти просто неконкурентний. Тут вчимося жити в терміналі й репозиторії.",
+    descEs: "Sin Git, npm y bundler no compites. Aquí aprendes a vivir en la terminal y el repo.",
+    weeks: [
+      {
+        n: 13,
+        titleUk: "Git, GitHub, термінал",
+        titleEs: "Git, GitHub, terminal",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Bash/zsh базово: cd, ls, cp, mv, find, grep, pipes. 30 хв вправ.", es:"Bash/zsh básico: cd, ls, cp, mv, find, grep, pipes. 30 min de práctica." },
+          { lUk:"Вт", lEs:"Mar", uk:"Git: init, add, commit, log, diff, .gitignore. Створи репо для всіх минулих проєктів.", es:"Git: init, add, commit, log, diff, .gitignore. Crea repos para todos los proyectos previos." },
+          { lUk:"Ср", lEs:"Mié", uk:"Git: branch, merge, rebase (страхай), conflict resolution. Розіграй конфлікт навмисне.", es:"Git: branch, merge, rebase (con cuidado), resolución de conflictos. Provoca un conflicto a propósito." },
+          { lUk:"Чт", lEs:"Jue", uk:"GitHub: PR, code review, issues, README, GitHub Pages. Запили README кожному проєкту.", es:"GitHub: PR, code review, issues, README, GitHub Pages. Añade README a cada proyecto." },
+          { lUk:"Пт", lEs:"Vie", uk:"Git Flow і trunk-based. Які робочі процеси існують. Прочитай статтю Atlassian Git Workflows.", es:"Git Flow y trunk-based. Qué workflows existen. Lee el artículo de Atlassian sobre Git Workflows." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Внеси PR в open-source (хоча б фікс одруківки). Це окремий навик.", es:"Haz un PR a un open-source (aunque sea una errata). Es una habilidad aparte." }
+        ],
+        resourcesUk: "git-scm.com/book · learngitbranching.js.org",
+        resourcesEs: "git-scm.com/book · learngitbranching.js.org"
+      },
+      {
+        n: 14,
+        titleUk: "npm, Vite, ESLint, TS-старт",
+        titleEs: "npm, Vite, ESLint, intro a TS",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"npm: package.json, scripts, dev vs prod, semver. Створи пустий проєкт із 5 скриптами.", es:"npm: package.json, scripts, dev vs prod, semver. Crea un proyecto vacío con 5 scripts." },
+          { lUk:"Вт", lEs:"Mar", uk:"Vite: створи проєкт vanilla TS, розберись як працює HMR. Перенеси TODO у Vite.", es:"Vite: crea un proyecto vanilla TS, entiende HMR. Migra el TODO a Vite." },
+          { lUk:"Ср", lEs:"Mié", uk:"ESLint + Prettier: налаштуй для проєкту, інтеграція з VS Code. Pre-commit-хук на Husky.", es:"ESLint + Prettier: configúralo, intégralo con VS Code. Pre-commit hook con Husky." },
+          { lUk:"Чт", lEs:"Jue", uk:"TypeScript базово: типи, інтерфейси, generics, утилітні типи (Partial/Pick/Omit).", es:"TypeScript básico: types, interfaces, generics, utility types (Partial/Pick/Omit)." },
+          { lUk:"Пт", lEs:"Vie", uk:"Перепиши свій погодний застосунок на TypeScript. Прибери всі any.", es:"Reescribe tu Weather App en TypeScript. Elimina todos los any." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Опануй VS Code: snippets, multi-cursor, gitlens, debugger, корисні розширення.", es:"Domina VS Code: snippets, multi-cursor, gitlens, debugger, extensiones útiles." }
+        ],
+        resourcesUk: "vitejs.dev · typescriptlang.org/docs · totaltypescript.com",
+        resourcesEs: "vitejs.dev · typescriptlang.org/docs · totaltypescript.com"
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 5: React ============ */
+  {
+    id: 5,
+    titleUk: "React — головний інструмент",
+    titleEs: "React — la herramienta principal",
+    descUk: "React/Vue — без різниці. Беру React, бо ринок ширший. Принципи однакові: компоненти, стан, дата-флоу.",
+    descEs: "React/Vue — da igual. Tomo React por mayor mercado. Los principios son los mismos: componentes, estado, flujo de datos.",
+    weeks: [
+      {
+        n: 15,
+        titleUk: "Компоненти, JSX, props",
+        titleEs: "Componentes, JSX, props",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Чому React узагалі? Створи Vite+React+TS проєкт. Намалюй компонентне дерево свого TODO.", es:"¿Por qué React? Crea un proyecto Vite+React+TS. Dibuja el árbol de componentes de tu TODO." },
+          { lUk:"Вт", lEs:"Mar", uk:"JSX: правила, expressions, fragments, conditional rendering. Перепиши лендинг у React.", es:"JSX: reglas, expressions, fragments, renderizado condicional. Reescribe la landing en React." },
+          { lUk:"Ср", lEs:"Mié", uk:"Props, типізація, children, prop drilling. 10 маленьких компонентів (Button, Card, Modal…).", es:"Props, tipado, children, prop drilling. 10 componentes pequeños (Button, Card, Modal…)." },
+          { lUk:"Чт", lEs:"Jue", uk:"Композиція vs наслідування. Slot-патерн через children. Зроби <Layout> із slots.", es:"Composición vs herencia. Patrón slot vía children. Crea <Layout> con slots." },
+          { lUk:"Пт", lEs:"Vie", uk:"Списки, ключі (key), conditional render. Список карток із даних.", es:"Listas, keys, render condicional. Lista de tarjetas desde datos." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Стилізація: CSS modules, Tailwind, styled-components — порівняй три підходи.", es:"Estilizado: CSS modules, Tailwind, styled-components — compara los tres enfoques." }
+        ],
+        resourcesUk: "react.dev/learn (офіц. туторіал) · epicreact.dev",
+        resourcesEs: "react.dev/learn (tutorial oficial) · epicreact.dev"
+      },
+      {
+        n: 16,
+        titleUk: "useState, useEffect",
+        titleEs: "useState, useEffect",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"useState: примітиви, об'єкти, функції-апдейтери, lazy initial. 6 вправ.", es:"useState: primitivos, objetos, updater functions, lazy initial. 6 ejercicios." },
+          { lUk:"Вт", lEs:"Mar", uk:"useEffect: lifecycle-аналог, deps, cleanup. Принципово розберися, коли вмикається ефект.", es:"useEffect: análogo del ciclo de vida, deps, cleanup. Entiende a fondo cuándo se dispara." },
+          { lUk:"Ср", lEs:"Mié", uk:"Fetch у useEffect: race conditions, AbortController, loading/error states.", es:"Fetch en useEffect: race conditions, AbortController, estados loading/error." },
+          { lUk:"Чт", lEs:"Jue", uk:"Контрольовані форми: input, select, textarea, чекбокси. Велика форма реєстрації.", es:"Formularios controlados: input, select, textarea, checkboxes. Formulario grande de registro." },
+          { lUk:"Пт", lEs:"Vie", uk:"Підняття стану (lifting state up). Парний компонент Слайдер ↔ Текстове поле.", es:"Lifting state up. Componentes acoplados Slider ↔ Input de texto." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Перепиши TODO у React + TypeScript. Усі патерни з тижня.", es:"Reescribe el TODO en React + TypeScript. Todos los patrones de la semana." }
+        ],
+        resourcesUk: "react.dev — Reference (Hooks)",
+        resourcesEs: "react.dev — Reference (Hooks)"
+      },
+      {
+        n: 17,
+        titleUk: "Решта ключових хуків",
+        titleEs: "El resto de hooks clave",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"useRef: DOM-доступ, мутабельні значення без ререндерів. 4 кейси.", es:"useRef: acceso al DOM, valores mutables sin re-renders. 4 casos." },
+          { lUk:"Вт", lEs:"Mar", uk:"useContext: тема, локаль, auth-stub. Зроби <ThemeProvider>.", es:"useContext: tema, locale, auth-stub. Crea <ThemeProvider>." },
+          { lUk:"Ср", lEs:"Mié", uk:"useReducer: коли краще за useState. Перепиши TODO на useReducer.", es:"useReducer: cuándo es mejor que useState. Reescribe TODO con useReducer." },
+          { lUk:"Чт", lEs:"Jue", uk:"useMemo, useCallback, React.memo: коли реально потрібні (не зловживай!).", es:"useMemo, useCallback, React.memo: cuándo se necesitan de verdad (¡sin abusar!)." },
+          { lUk:"Пт", lEs:"Vie", uk:"Власні хуки: useLocalStorage, useDebounce, useFetch, useOnClickOutside.", es:"Hooks propios: useLocalStorage, useDebounce, useFetch, useOnClickOutside." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Збери бібліотеку власних хуків у Storybook (огляд інструменту).", es:"Recoge tu biblioteca de hooks propios en Storybook (vista general)." }
+        ],
+        resourcesUk: "usehooks.com · react.dev/reference",
+        resourcesEs: "usehooks.com · react.dev/reference"
+      },
+      {
+        n: 18,
+        titleUk: "Маршрутизація, форми, шаблони",
+        titleEs: "Enrutado, formularios, patrones",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"React Router v6: routes, layout-routes, dynamic params, nested routing.", es:"React Router v6: routes, layout-routes, params dinámicos, nested routing." },
+          { lUk:"Вт", lEs:"Mar", uk:"Захищені маршрути, redirect, useNavigate, useSearchParams.", es:"Rutas protegidas, redirect, useNavigate, useSearchParams." },
+          { lUk:"Ср", lEs:"Mié", uk:"react-hook-form + zod: реальні форми з валідацією. Велика форма (10+ полів).", es:"react-hook-form + zod: formularios reales con validación. Form grande (10+ campos)." },
+          { lUk:"Чт", lEs:"Jue", uk:"Compound components, render props, controlled vs uncontrolled — патерни.", es:"Compound components, render props, controlled vs uncontrolled — patrones." },
+          { lUk:"Пт", lEs:"Vie", uk:"Error Boundaries, Suspense, lazy(). Розбий бандл за маршрутами.", es:"Error Boundaries, Suspense, lazy(). Code-split por rutas." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Доступність у React: focus management, ARIA, тестування з NVDA/VoiceOver.", es:"Accesibilidad en React: focus management, ARIA, pruebas con NVDA/VoiceOver." }
+        ],
+        resourcesUk: "react-hook-form.com · zod.dev · reactrouter.com",
+        resourcesEs: "react-hook-form.com · zod.dev · reactrouter.com"
+      },
+      {
+        n: 19,
+        titleUk: "ПРОЄКТ: фільмова бібліотека",
+        titleEs: "PROYECTO: biblioteca de películas",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"План, дизайн (Figma або скетч), компонентне дерево, маршрути. TMDB API.", es:"Plan, diseño (Figma o boceto), árbol de componentes, rutas. API TMDB." },
+          { lUk:"Вт", lEs:"Mar", uk:"Початок: маршрути, лейаут, навігація, темна тема.", es:"Inicio: rutas, layout, navegación, modo oscuro." },
+          { lUk:"Ср", lEs:"Mié", uk:"Список фільмів із пагінацією, debounce-пошук, фільтри.", es:"Lista de películas con paginación, búsqueda con debounce, filtros." },
+          { lUk:"Чт", lEs:"Jue", uk:"Сторінка фільму з деталями, схожі фільми, трейлери.", es:"Página de película con detalles, similares, tráileres." },
+          { lUk:"Пт", lEs:"Vie", uk:"Обране (favorites) у localStorage. Контекст для теми/мови.", es:"Favoritos en localStorage. Contexto para tema/idioma." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Поліровка: skeleton-лоадери, error states, мобільна верстка. Деплой.", es:"Pulido: skeleton-loaders, error states, móvil. Despliegue." }
+        ],
+        resourcesUk: "developer.themoviedb.org",
+        resourcesEs: "developer.themoviedb.org",
+        projectUk: "Movies App: пошук, фільтри, обране (React + TS)",
+        projectEs: "App de películas: búsqueda, filtros, favoritos (React + TS)"
+      },
+      {
+        n: 20,
+        titleUk: "i18n, теми, перформанс",
+        titleEs: "i18n, temas, performance",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"react-i18next: 2 мови у Movies App. UA + EN/ES.", es:"react-i18next: 2 idiomas en Movies App. UA + EN/ES." },
+          { lUk:"Вт", lEs:"Mar", uk:"Темізація через CSS-змінні + контекст. Світла/темна/системна.", es:"Temas con variables CSS + contexto. Claro/oscuro/sistema." },
+          { lUk:"Ср", lEs:"Mié", uk:"Перформанс: React DevTools Profiler, виявлення зайвих ререндерів.", es:"Performance: React DevTools Profiler, detección de re-renders innecesarios." },
+          { lUk:"Чт", lEs:"Jue", uk:"Оптимізація списків: virtualization (react-window) для довгих списків.", es:"Optimización de listas: virtualization (react-window) para listas largas." },
+          { lUk:"Пт", lEs:"Vie", uk:"Bundle analyzer, code-splitting, динамічні імпорти.", es:"Bundle analyzer, code-splitting, imports dinámicos." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Lighthouse: домогтися 90+ за всіма метриками у Movies App.", es:"Lighthouse: alcanzar 90+ en todas las métricas en Movies App." }
+        ],
+        resourcesUk: "react-i18next · web.dev/learn/performance",
+        resourcesEs: "react-i18next · web.dev/learn/performance"
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 6: State Management ============ */
+  {
+    id: 6,
+    titleUk: "Серйозне управління станом",
+    titleEs: "Gestión de estado seria",
+    descUk: "Context — добре, але для великих додатків потрібні Zustand/Redux Toolkit + TanStack Query. Це must-have для Junior+.",
+    descEs: "Context está bien, pero para apps grandes hace falta Zustand/Redux Toolkit + TanStack Query. Imprescindible para Junior+.",
+    weeks: [
+      {
+        n: 21,
+        titleUk: "Zustand або Redux Toolkit",
+        titleEs: "Zustand o Redux Toolkit",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Чому global state. Альтернативи. Обери Zustand (простіше) або RTK (стандарт).", es:"Por qué global state. Alternativas. Elige Zustand (simple) o RTK (estándar)." },
+          { lUk:"Вт", lEs:"Mar", uk:"Zustand: store, slices, middleware. Перенеси Movies App favorites у Zustand.", es:"Zustand: store, slices, middleware. Migra los favoritos de Movies App a Zustand." },
+          { lUk:"Ср", lEs:"Mié", uk:"Redux Toolkit: createSlice, configureStore, Redux DevTools.", es:"Redux Toolkit: createSlice, configureStore, Redux DevTools." },
+          { lUk:"Чт", lEs:"Jue", uk:"Нормалізація даних, селектори, reselect. Структура store для великого додатку.", es:"Normalización de datos, selectores, reselect. Estructura de store para una app grande." },
+          { lUk:"Пт", lEs:"Vie", uk:"Зайві ререндери при глобальному стані: shallow, селектори.", es:"Re-renders innecesarios con estado global: shallow, selectores." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Перепиши Movies App + TODO з глобальним станом. Порівняй стейт-менеджери.", es:"Reescribe Movies App + TODO con estado global. Compara stores." }
+        ],
+        resourcesUk: "zustand-demo.pmnd.rs · redux.js.org/tutorials",
+        resourcesEs: "zustand-demo.pmnd.rs · redux.js.org/tutorials"
+      },
+      {
+        n: 22,
+        titleUk: "TanStack Query (server state)",
+        titleEs: "TanStack Query (server state)",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Чому server state ≠ client state. Що дає React Query: кеш, retries, background refetch.", es:"Por qué server state ≠ client state. Qué aporta React Query: caché, retries, background refetch." },
+          { lUk:"Вт", lEs:"Mar", uk:"useQuery, queryKeys, staleTime/cacheTime. Перенеси Movies App.", es:"useQuery, queryKeys, staleTime/cacheTime. Migra Movies App." },
+          { lUk:"Ср", lEs:"Mié", uk:"useMutation, оптимістичні апдейти, інвалідація кешу.", es:"useMutation, actualizaciones optimistas, invalidación de caché." },
+          { lUk:"Чт", lEs:"Jue", uk:"Infinite queries, prefetching, паралельні запити.", es:"Infinite queries, prefetching, queries en paralelo." },
+          { lUk:"Пт", lEs:"Vie", uk:"DevTools React Query. Як налагоджувати кеш-проблеми.", es:"DevTools de React Query. Cómo depurar problemas de caché." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Архітектура: де RQ, де Zustand, де локальний useState. Намалюй схему.", es:"Arquitectura: dónde va RQ, dónde Zustand, dónde useState local. Dibuja el esquema." }
+        ],
+        resourcesUk: "tanstack.com/query · tkdodo.eu/blog (React Query)",
+        resourcesEs: "tanstack.com/query · tkdodo.eu/blog (React Query)"
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 7: Testing ============ */
+  {
+    id: 7,
+    titleUk: "Тестування",
+    titleEs: "Testing",
+    descUk: "Junior+, який пише тести, виглядає на голову вище. Не CS-теорія — реальна практика з Vitest і RTL.",
+    descEs: "Un Junior+ que escribe tests destaca enseguida. No es teoría CS — práctica real con Vitest y RTL.",
+    weeks: [
+      {
+        n: 23,
+        titleUk: "Юніт-тести з Vitest",
+        titleEs: "Unit tests con Vitest",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Філософія тестування: піраміда, AAA-патерн. Налаштуй Vitest у Vite-проєкті.", es:"Filosofía del testing: pirámide, patrón AAA. Configura Vitest en proyecto Vite." },
+          { lUk:"Вт", lEs:"Mar", uk:"Прості функції: reducers, форматтери, утиліти. Покрий тестами.", es:"Funciones simples: reducers, formatters, utils. Añade tests." },
+          { lUk:"Ср", lEs:"Mié", uk:"Mock-функції, vi.fn, vi.mock. Тести на api-client.", es:"Mocks: vi.fn, vi.mock. Tests para api-client." },
+          { lUk:"Чт", lEs:"Jue", uk:"Тести хуків: renderHook, act. Покрий усі власні хуки.", es:"Tests de hooks: renderHook, act. Cubre todos tus hooks propios." },
+          { lUk:"Пт", lEs:"Vie", uk:"Coverage, watch mode, snapshots — обережно зі snapshot'ами.", es:"Coverage, watch mode, snapshots — cuidado con los snapshots." },
+          { lUk:"Сб", lEs:"Sáb", uk:"CI: GitHub Actions запускає тести на кожному PR.", es:"CI: GitHub Actions ejecuta tests en cada PR." }
+        ],
+        resourcesUk: "vitest.dev · testing-library.com/docs",
+        resourcesEs: "vitest.dev · testing-library.com/docs"
+      },
+      {
+        n: 24,
+        titleUk: "RTL і e2e базово",
+        titleEs: "RTL y e2e básico",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"React Testing Library філософія: тестуй як користувач, не імплементацію.", es:"Filosofía de React Testing Library: testea como un usuario, no la implementación." },
+          { lUk:"Вт", lEs:"Mar", uk:"Запити: getBy*, queryBy*, findBy*. user-event замість fireEvent.", es:"Queries: getBy*, queryBy*, findBy*. user-event en lugar de fireEvent." },
+          { lUk:"Ср", lEs:"Mié", uk:"Тести на форми, модалки, асинхрон. Покрий 5 компонентів Movies App.", es:"Tests para formularios, modales, async. Cubre 5 componentes de Movies App." },
+          { lUk:"Чт", lEs:"Jue", uk:"MSW (Mock Service Worker) для мокання API в тестах.", es:"MSW (Mock Service Worker) para mockear API en tests." },
+          { lUk:"Пт", lEs:"Vie", uk:"Playwright базово: 1 e2e-сценарій (логін → пошук фільму → додати в обране).", es:"Playwright básico: 1 escenario e2e (login → buscar película → añadir a favoritos)." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Перевір coverage Movies App. Доведи юніт-тести до 70%+.", es:"Revisa coverage de Movies App. Lleva los unit tests al 70%+." }
+        ],
+        resourcesUk: "kentcdodds.com (блог) · playwright.dev",
+        resourcesEs: "kentcdodds.com (blog) · playwright.dev"
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 8: Backend ============ */
+  {
+    id: 8,
+    titleUk: "Back-end дотик: Node + Express + БД",
+    titleEs: "Toque de back-end: Node + Express + BD",
+    descUk: "Junior+ розуміє, що відбувається «по той бік API». Зробимо власний бек і фул-стек проєкт.",
+    descEs: "Un Junior+ entiende qué ocurre «al otro lado del API». Haremos un back propio y un proyecto full-stack.",
+    weeks: [
+      {
+        n: 25,
+        titleUk: "Node.js, Express, REST",
+        titleEs: "Node.js, Express, REST",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Як працює Node: event loop, modules (CJS vs ESM), npm-екосистема.", es:"Cómo funciona Node: event loop, modules (CJS vs ESM), ecosistema npm." },
+          { lUk:"Вт", lEs:"Mar", uk:"Express: маршрути, middleware, error handling. Hello-World API.", es:"Express: rutas, middleware, error handling. API Hello-World." },
+          { lUk:"Ср", lEs:"Mié", uk:"REST: GET/POST/PUT/PATCH/DELETE, статуси, ідемпотентність. CRUD для notes.", es:"REST: GET/POST/PUT/PATCH/DELETE, estatus, idempotencia. CRUD de notes." },
+          { lUk:"Чт", lEs:"Jue", uk:"Валідація: zod на бекенді, обробка помилок, custom error class.", es:"Validación: zod en el back, manejo de errores, custom error class." },
+          { lUk:"Пт", lEs:"Vie", uk:"CORS, .env, безпека базово (helmet, rate-limit).", es:"CORS, .env, seguridad básica (helmet, rate-limit)." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Підключи свій REST-сервер до фронта (Movies App або новий нотатник).", es:"Conecta tu REST a un front (Movies App o un notas nuevo)." }
+        ],
+        resourcesUk: "nodejs.org/en/learn · expressjs.com",
+        resourcesEs: "nodejs.org/en/learn · expressjs.com"
+      },
+      {
+        n: 26,
+        titleUk: "База даних і ORM",
+        titleEs: "Base de datos y ORM",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"SQL базово: SELECT, JOIN, INDEX. Розв'яжи 20 задач на SQLBolt.", es:"SQL básico: SELECT, JOIN, INDEX. Resuelve 20 retos en SQLBolt." },
+          { lUk:"Вт", lEs:"Mar", uk:"PostgreSQL локально (Docker або Supabase free). Створи 3 таблиці зі зв'язками.", es:"PostgreSQL local (Docker o Supabase free). Crea 3 tablas con relaciones." },
+          { lUk:"Ср", lEs:"Mié", uk:"Prisma ORM: schema, migrations, queries. Підключи до Express.", es:"Prisma ORM: schema, migrations, queries. Intégralo con Express." },
+          { lUk:"Чт", lEs:"Jue", uk:"Зв'язки 1:N, M:N, транзакції. Notes app із users і tags.", es:"Relaciones 1:N, M:N, transacciones. Notes app con users y tags." },
+          { lUk:"Пт", lEs:"Vie", uk:"NoSQL коротко (MongoDB) — коли і навіщо. Не глибоко, лише огляд.", es:"NoSQL en breve (MongoDB) — cuándo y para qué. Sólo vista general." },
+          { lUk:"Сб", lEs:"Sáb", uk:"ER-діаграма твого додатку. Документація API в README.", es:"Diagrama ER de tu app. Documenta el API en README." }
+        ],
+        resourcesUk: "sqlbolt.com · prisma.io/docs · neon.tech",
+        resourcesEs: "sqlbolt.com · prisma.io/docs · neon.tech"
+      },
+      {
+        n: 27,
+        titleUk: "Auth, деплой, фул-стек",
+        titleEs: "Auth, despliegue, full-stack",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Як працює auth: sessions vs JWT, refresh tokens. bcrypt для хешів.", es:"Cómo funciona auth: sessions vs JWT, refresh tokens. bcrypt para hashes." },
+          { lUk:"Вт", lEs:"Mar", uk:"Реалізуй register/login/me у твоєму API. httpOnly cookie.", es:"Implementa register/login/me en tu API. httpOnly cookie." },
+          { lUk:"Ср", lEs:"Mié", uk:"Інтегруй auth у фронт. Захищені маршрути, refresh-логіка.", es:"Integra auth en el front. Rutas protegidas, lógica de refresh." },
+          { lUk:"Чт", lEs:"Jue", uk:"Деплой бекенду: Railway/Render/Fly.io. ENV-змінні для прод.", es:"Despliegue del back: Railway/Render/Fly.io. Variables de entorno en prod." },
+          { lUk:"Пт", lEs:"Vie", uk:"Деплой фронта: Vercel/Netlify. Налаштуй CI/CD на push у main.", es:"Despliegue del front: Vercel/Netlify. CI/CD en push a main." },
+          { lUk:"Сб", lEs:"Sáb", uk:"ПРОЄКТ #5: повний нотатник із auth, тегами, пошуком — деплой.", es:"PROYECTO #5: notas completo con auth, tags, búsqueda — despliegue." }
+        ],
+        resourcesUk: "railway.app · vercel.com · jwt.io",
+        resourcesEs: "railway.app · vercel.com · jwt.io",
+        projectUk: "Full-stack нотатник (Node+Express+Postgres+React+TS)",
+        projectEs: "Notas full-stack (Node+Express+Postgres+React+TS)"
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 9: Портфоліо ============ */
+  {
+    id: 9,
+    titleUk: "Портфоліо й pet-проєкти",
+    titleEs: "Portfolio y pet-proyectos",
+    descUk: "Junior без 3-х серйозних проєктів — невидимий. Тут шліфуємо найкраще і робимо персональну сторінку.",
+    descEs: "Un Junior sin 3 proyectos serios es invisible. Aquí pulimos lo mejor y hacemos una página personal.",
+    weeks: [
+      {
+        n: 28,
+        titleUk: "Capstone-проєкт #1",
+        titleEs: "Proyecto capstone #1",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Обери ідею: треккер витрат, рецепти, спорт-щоденник, читалка статей.", es:"Elige una idea: tracker de gastos, recetas, diario deportivo, lector de artículos." },
+          { lUk:"Вт", lEs:"Mar", uk:"Дизайн у Figma (хоча б скетчі), user stories, ER-схема.", es:"Diseño en Figma (al menos sketches), user stories, esquema ER." },
+          { lUk:"Ср", lEs:"Mié", uk:"Бекенд: моделі, авторизація, ключові endpoints.", es:"Back: modelos, auth, endpoints clave." },
+          { lUk:"Чт", lEs:"Jue", uk:"Фронт: каркас, маршрути, основні екрани.", es:"Front: esqueleto, rutas, pantallas principales." },
+          { lUk:"Пт", lEs:"Vie", uk:"Логіка взаємодії, react-query, форми.", es:"Lógica de interacción, react-query, formularios." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Тести на критичні шляхи. README. Деплой.", es:"Tests para flujos críticos. README. Despliegue." }
+        ]
+      },
+      {
+        n: 29,
+        titleUk: "Capstone-проєкт #2",
+        titleEs: "Proyecto capstone #2",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Інша доменна область — нехай буде real-time (чат, нотифікації) через WebSocket/SSE.", es:"Otro dominio — algo real-time (chat, notificaciones) con WebSocket/SSE." },
+          { lUk:"Вт", lEs:"Mar", uk:"Дизайн, схема даних, технічний план.", es:"Diseño, esquema de datos, plan técnico." },
+          { lUk:"Ср", lEs:"Mié", uk:"Бекенд із WebSocket-каналом (socket.io). Прості події.", es:"Back con canal WebSocket (socket.io). Eventos simples." },
+          { lUk:"Чт", lEs:"Jue", uk:"Фронт: підписка на події, оптимістичні апдейти.", es:"Front: suscripción a eventos, actualizaciones optimistas." },
+          { lUk:"Пт", lEs:"Vie", uk:"Поліровка UX, доступність, мобільна верстка.", es:"Pulido de UX, accesibilidad, móvil." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Деплой, демо-відео, README з GIF'ами.", es:"Despliegue, vídeo demo, README con GIFs." }
+        ]
+      },
+      {
+        n: 30,
+        titleUk: "Портфоліо-сайт + резюме",
+        titleEs: "Portfolio + CV",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Зроби особистий сайт-портфоліо (Vite+React або Astro). Кейси, контакти.", es:"Crea tu sitio-portfolio personal (Vite+React o Astro). Casos, contacto." },
+          { lUk:"Вт", lEs:"Mar", uk:"Опиши кожен проєкт: проблема → рішення → стек → що навчився.", es:"Describe cada proyecto: problema → solución → stack → qué aprendiste." },
+          { lUk:"Ср", lEs:"Mié", uk:"GitHub профіль: pinned repos, гарні README, картинки/демо.", es:"Perfil de GitHub: pinned repos, READMEs cuidados, imágenes/demos." },
+          { lUk:"Чт", lEs:"Jue", uk:"CV (1 стор.): Europass для ЄС / звичайний для UA. На англ. + ісп./укр.", es:"CV (1 pág.): Europass para UE / estándar para UA. En inglés + español/ucraniano." },
+          { lUk:"Пт", lEs:"Vie", uk:"LinkedIn: фото, заголовок, summary, досвід, відкритий до роботи.", es:"LinkedIn: foto, headline, summary, experiencia, abierto a trabajar." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Покажи портфоліо 3 розробникам — збери фідбек, виправ.", es:"Muestra el portfolio a 3 devs — recoge feedback, ajusta." }
+        ]
+      }
+    ]
+  },
+
+  /* ============ ФАЗА 10: Інтерв'ю ============ */
+  {
+    id: 10,
+    titleUk: "Підготовка до інтерв'ю",
+    titleEs: "Preparación de entrevistas",
+    descUk: "Знання ≠ оффер. Тут вчимося продавати свої знання й проходити технічні етапи.",
+    descEs: "Saber ≠ oferta. Aquí aprendemos a vender nuestro conocimiento y pasar las fases técnicas.",
+    weeks: [
+      {
+        n: 31,
+        titleUk: "JS / React / CS-основи",
+        titleEs: "JS / React / fundamentos CS",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"50 топ-питань JS (closures, this, event loop, == vs ===). Відповідай вголос.", es:"Top 50 preguntas JS (closures, this, event loop, == vs ===). Responde en voz alta." },
+          { lUk:"Вт", lEs:"Mar", uk:"30 React-питань (hooks, reconciliation, key, controlled, перформанс).", es:"30 preguntas React (hooks, reconciliation, key, controlled, performance)." },
+          { lUk:"Ср", lEs:"Mié", uk:"CSS-питання (specificity, position, BFC, тіні, flex/grid).", es:"Preguntas CSS (specificity, position, BFC, sombras, flex/grid)." },
+          { lUk:"Чт", lEs:"Jue", uk:"Базові алгоритми: масиви, рядки, hash-map. 10 задач LeetCode (easy).", es:"Algoritmos básicos: arrays, strings, hash-map. 10 ejercicios LeetCode (easy)." },
+          { lUk:"Пт", lEs:"Vie", uk:"Big O без паніки: O(1), O(n), O(n²), O(log n). 5 задач із поясненням складності.", es:"Big O sin pánico: O(1), O(n), O(n²), O(log n). 5 retos con análisis de complejidad." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Реалізуй на vanilla: deepClone, debounce, throttle, EventEmitter. Класика співбесід.", es:"Implementa en vanilla: deepClone, debounce, throttle, EventEmitter. Clásicos de entrevista." }
+        ],
+        resourcesUk: "frontendmasters.com/guides · neetcode.io",
+        resourcesEs: "frontendmasters.com/guides · neetcode.io"
+      },
+      {
+        n: 32,
+        titleUk: "Soft skills, мок-інтерв'ю, оффер",
+        titleEs: "Soft skills, mock interviews, oferta",
+        days: [
+          { lUk:"Пн", lEs:"Lun", uk:"Behavioral: STAR-метод, історії з пет-проєктів. Підготуй 5 історій.", es:"Behavioral: método STAR, historias de pet-proyectos. Prepara 5 historias." },
+          { lUk:"Вт", lEs:"Mar", uk:"Тестове завдання: типові формати. Зроби одне за 2–3 години.", es:"Tarea técnica: formatos típicos. Haz una en 2–3 horas." },
+          { lUk:"Ср", lEs:"Mié", uk:"Live coding: 2 задачі з вокалізацією думки. Записуй на відео.", es:"Live coding: 2 retos pensando en voz alta. Grábate en vídeo." },
+          { lUk:"Чт", lEs:"Jue", uk:"System design Junior-рівня: проектуй простий чат / блог / dashboard.", es:"System design nivel Junior: diseña un chat / blog / dashboard simple." },
+          { lUk:"Пт", lEs:"Vie", uk:"Мок-інтерв'ю з ким-небудь (друг, telegram-чати, pramp.com).", es:"Mock interview con alguien (amigo, Discord, pramp.com)." },
+          { lUk:"Сб", lEs:"Sáb", uk:"Розсилай CV: 10 заявок/день. Веди табличку відгуків. Не здавайся.", es:"Envía CV: 10 candidaturas/día. Lleva una tabla de respuestas. No te rindas." }
+        ],
+        resourcesUk: "pramp.com · interviewing.io · greatfrontend.com",
+        resourcesEs: "pramp.com · interviewing.io · greatfrontend.com"
+      }
+    ]
+  }
+];
+
+/* ===========================================================
+   STATE & RENDERING
+   =========================================================== */
+let LANG = localStorage.getItem('lang') || 'uk';
+let DONE = JSON.parse(localStorage.getItem('done') || '{}'); // key: phaseId.weekN.dayIndex
+
+function t(key) { return I18N[LANG][key] || key; }
+function pickLang(obj, baseKey) {
+  // for dual-keyed fields like uk/es or titleUk/titleEs
+  if (obj[baseKey + (LANG === 'uk' ? 'Uk' : 'Es')]) return obj[baseKey + (LANG === 'uk' ? 'Uk' : 'Es')];
+  if (obj[LANG]) return obj[LANG];
+  return '';
+}
+function dayLabel(d) { return LANG === 'uk' ? d.lUk : d.lEs; }
+function dayText(d)  { return LANG === 'uk' ? d.uk  : d.es;  }
+
+function buildPrompt(day, week, dayIdx) {
+  const txt = dayText(day);
+  // Decide which template fits this day
+  const isProject = (LANG === 'uk' ? week.projectUk : week.projectEs)
+                    && dayIdx === week.days.length - 1
+                    || /ПРОЄКТ|PROYECTO/.test(txt);
+  const isBook = /📖/.test(txt);
+  const tpl = isProject ? 'promptProject' : (isBook ? 'promptBook' : 'promptStudy');
+  return I18N[LANG][tpl].replace('{TASK}', txt);
+}
+
+async function copyPrompt(promptText, btn) {
+  try {
+    await navigator.clipboard.writeText(promptText);
+  } catch (e) {
+    // Fallback for older browsers
+    const ta = document.createElement('textarea');
+    ta.value = promptText;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(_) {}
+    document.body.removeChild(ta);
+  }
+  const original = btn.textContent;
+  btn.textContent = t('promptCopied');
+  btn.classList.add('copied');
+  setTimeout(() => {
+    btn.textContent = t('promptCopy');
+    btn.classList.remove('copied');
+  }, 1600);
+}
+
+function totalDays() {
+  let n = 0;
+  PLAN.forEach(p => p.weeks.forEach(w => n += w.days.length));
+  return n;
+}
+function doneCount() {
+  return Object.values(DONE).filter(Boolean).length;
+}
+function currentWeekAndPhase() {
+  // first week with any incomplete day
+  for (const p of PLAN) {
+    for (const w of p.weeks) {
+      for (let i = 0; i < w.days.length; i++) {
+        const k = `${p.id}.${w.n}.${i}`;
+        if (!DONE[k]) return { phase: p, week: w };
+      }
+    }
+  }
+  return { phase: PLAN[PLAN.length-1], week: PLAN[PLAN.length-1].weeks.slice(-1)[0] };
+}
+
+function renderStats() {
+  const total = totalDays();
+  const done = doneCount();
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('progressBar').style.width = ((done/total)*100) + '%';
+  const cwp = currentWeekAndPhase();
+  document.getElementById('currentWeek').textContent = `W${cwp.week.n}`;
+  document.getElementById('currentPhase').textContent = `${t('phaseLabel')} ${cwp.phase.id}`;
+}
+
+function applyI18nStaticTexts() {
+  document.documentElement.lang = I18N[LANG].htmlLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.innerHTML = t(el.getAttribute('data-i18n'));
+  });
+  document.getElementById('btn-uk').classList.toggle('active', LANG === 'uk');
+  document.getElementById('btn-es').classList.toggle('active', LANG === 'es');
+}
+
+function renderPlan() {
+  const root = document.getElementById('phases');
+  root.innerHTML = '';
+  PLAN.forEach((phase, phaseIdx) => {
+    const phaseDays = phase.weeks.reduce((s,w) => s + w.days.length, 0);
+    const phaseDone = phase.weeks.reduce((s,w) => {
+      return s + w.days.filter((_,i) => DONE[`${phase.id}.${w.n}.${i}`]).length;
+    }, 0);
+
+    const phaseEl = document.createElement('section');
+    phaseEl.className = 'phase';
+    phaseEl.dataset.phase = phase.id;
+
+    const head = document.createElement('div');
+    head.className = 'phase-head';
+    head.innerHTML = `
+      <div class="phase-num">${String(phase.id).padStart(2,'0')}</div>
+      <div class="phase-info">
+        <h2 class="phase-title">${LANG==='uk' ? phase.titleUk : phase.titleEs}</h2>
+        <div class="phase-meta">${phase.weeks.length} ${t('weeksWord')} · ${phaseDays} ${t('daysWord')}</div>
+      </div>
+      <div class="phase-progress">
+        <span>${phaseDone}/${phaseDays}</span>
+        <small>${t('statsDone')}</small>
+      </div>
+      <div class="toggle">▼</div>
+    `;
+    head.addEventListener('click', () => phaseEl.classList.toggle('open'));
+    phaseEl.appendChild(head);
+
+    const body = document.createElement('div');
+    body.className = 'phase-body';
+
+    const desc = document.createElement('p');
+    desc.className = 'phase-desc';
+    desc.textContent = LANG === 'uk' ? phase.descUk : phase.descEs;
+    body.appendChild(desc);
+
+    phase.weeks.forEach(week => {
+      const weekDone = week.days.filter((_,i) => DONE[`${phase.id}.${week.n}.${i}`]).length;
+      const weekEl = document.createElement('article');
+      weekEl.className = 'week';
+      const wHead = document.createElement('div');
+      wHead.className = 'week-head';
+      wHead.innerHTML = `
+        <span class="week-num">${t('weekLabel')} ${String(week.n).padStart(2,'0')}</span>
+        <span class="week-title">${LANG==='uk' ? week.titleUk : week.titleEs}</span>
+        <span class="week-count">${weekDone}/${week.days.length}</span>
+      `;
+      wHead.addEventListener('click', () => weekEl.classList.toggle('open'));
+      weekEl.appendChild(wHead);
+
+      const wBody = document.createElement('div');
+      wBody.className = 'week-body';
+
+      week.days.forEach((day, idx) => {
+        const k = `${phase.id}.${week.n}.${idx}`;
+        const promptText = buildPrompt(day, week, idx);
+        const dayEl = document.createElement('div');
+        dayEl.className = 'day' + (DONE[k] ? ' done' : '');
+        dayEl.innerHTML = `
+          <div class="day-check" role="checkbox" aria-checked="${!!DONE[k]}" tabindex="0">✓</div>
+          <div class="day-text">
+            <span class="day-label">${dayLabel(day)}</span>${dayText(day)}
+            <div>
+              <button class="prompt-toggle" type="button">
+                ${t('promptToggle')} <span class="arrow">▼</span>
+              </button>
+            </div>
+            <div class="prompt-box">
+              <button class="copy-btn" type="button">${t('promptCopy')}</button>
+              <div class="prompt-text"></div>
+            </div>
+          </div>
+        `;
+        // Use textContent for safe insertion of prompt text
+        dayEl.querySelector('.prompt-text').textContent = promptText;
+
+        const toggle = () => {
+          DONE[k] = !DONE[k];
+          localStorage.setItem('done', JSON.stringify(DONE));
+          renderPlan(); renderStats();
+        };
+        dayEl.querySelector('.day-check').addEventListener('click', toggle);
+        dayEl.querySelector('.day-check').addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+        // Prompt expand/collapse — independent from checkbox
+        dayEl.querySelector('.prompt-toggle').addEventListener('click', e => {
+          e.stopPropagation();
+          dayEl.classList.toggle('prompt-open');
+        });
+        // Copy button
+        dayEl.querySelector('.copy-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          copyPrompt(promptText, e.currentTarget);
+        });
+        wBody.appendChild(dayEl);
+      });
+
+      const resources = LANG==='uk' ? week.resourcesUk : week.resourcesEs;
+      if (resources) {
+        const r = document.createElement('div');
+        r.className = 'resources';
+        r.innerHTML = `<b>${t('resourcesLabel')}</b>${resources}`;
+        wBody.appendChild(r);
+      }
+      const proj = LANG==='uk' ? week.projectUk : week.projectEs;
+      if (proj) {
+        const p = document.createElement('div');
+        p.className = 'project-tag';
+        p.innerHTML = `<b>${t('projectLabel')}</b>${proj}`;
+        wBody.appendChild(p);
+      }
+
+      weekEl.appendChild(wBody);
+      body.appendChild(weekEl);
+    });
+
+    phaseEl.appendChild(body);
+    root.appendChild(phaseEl);
+  });
+
+  // Auto-open the phase containing current week
+  const cwp = currentWeekAndPhase();
+  const targetPhase = root.querySelector(`.phase[data-phase="${cwp.phase.id}"]`);
+  if (targetPhase) targetPhase.classList.add('open');
+}
+
+function setLang(lang) {
+  LANG = lang;
+  localStorage.setItem('lang', lang);
+  applyI18nStaticTexts();
+  renderPlan();
+  renderStats();
+}
+
+function resetProgress() {
+  const msg = LANG==='uk'
+    ? 'Скинути ВЕСЬ прогрес? Це не можна скасувати.'
+    : '¿Reiniciar TODO el progreso? Esto no se puede deshacer.';
+  if (confirm(msg)) {
+    DONE = {};
+    localStorage.removeItem('done');
+    renderPlan(); renderStats();
+  }
+}
+
+/* ===========================================================
+   INIT
+   =========================================================== */
+applyI18nStaticTexts();
+renderPlan();
+renderStats();
+</script>
+</body>
+</html>
